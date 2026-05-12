@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: k8s-example
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/examdb}
+    username: ${SPRING_DATASOURCE_USERNAME:examuser}
+    password: ${SPRING_DATASOURCE_PASSWORD:exampass}
+    driver-class-name: org.postgresql.Driver
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
